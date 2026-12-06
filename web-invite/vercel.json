@@ -1,8 +1,7 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/jam/(.*)", "destination": "/jam.html" },
-    { "source": "/jam", "destination": "/jam.html" }
+    { "source": "/jam/(.*)", "destination": "/jam" }
   ],
   "headers": [
     {

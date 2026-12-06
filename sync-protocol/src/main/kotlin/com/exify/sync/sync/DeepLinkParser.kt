@@ -12,7 +12,8 @@ data class ParsedJamLink(
 )
 
 object DeepLinkParser {
-  const val DEFAULT_INVITE_WEB_BASE_URL = "https://exify-jam.vercel.app"
+  const val DEFAULT_INVITE_WEB_BASE_URL = "https://exify-backend-web-invite.vercel.app"
+  const val DEFAULT_RELAY_URL = "https://exify-relay.onrender.com"
 
   fun parseJamUri(rawUri: String?): ParsedJamLink? {
     val trimmed = rawUri?.trim().orEmpty()
@@ -103,7 +104,14 @@ object DeepLinkParser {
     val cleanRoom = encodeComponent(roomCode.trim().uppercase())
     val base = "$cleanBase/jam/$cleanRoom"
     val cleanRelay = relayUrl?.trim()?.takeIf { it.isNotBlank() } ?: return base
-    return "$base?r=${encodeComponent(cleanRelay)}"
+    val normalizedRelay = cleanRelay.trimEnd('/')
+    return if (cleanBase == DEFAULT_INVITE_WEB_BASE_URL &&
+      normalizedRelay.equals(DEFAULT_RELAY_URL, ignoreCase = true)
+    ) {
+      base
+    } else {
+      "$base?r=${encodeComponent(cleanRelay)}"
+    }
   }
 
   fun buildAppSchemeUri(roomCode: String, relayUrl: String?): String {

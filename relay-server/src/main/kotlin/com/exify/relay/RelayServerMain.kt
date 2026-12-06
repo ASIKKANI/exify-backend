@@ -177,6 +177,10 @@ class ExifyRelayApp(
       install(WebSockets)
 
       routing {
+        get("/") {
+          call.respondText("exify-relay ok", ContentType.Text.Plain)
+        }
+
         get("/health") {
           call.respondText("exify-relay ok", ContentType.Text.Plain)
         }

@@ -59,7 +59,21 @@ class DeepLinkParserTest {
   }
 
   @Test
-  fun `builds share invite url cleanly`() {
+  fun `builds short share invite url when using default endpoints`() {
+    val shareUrl =
+      DeepLinkParser.buildShareInviteUrl(
+        inviteWebBaseUrl = DeepLinkParser.DEFAULT_INVITE_WEB_BASE_URL,
+        roomCode = "exf-593",
+        relayUrl = DeepLinkParser.DEFAULT_RELAY_URL,
+      )
+    assertEquals(
+      "https://exify-backend-web-invite.vercel.app/jam/EXF-593",
+      shareUrl,
+    )
+  }
+
+  @Test
+  fun `builds share invite url with query param for custom endpoints`() {
     val shareUrl =
       DeepLinkParser.buildShareInviteUrl(
         inviteWebBaseUrl = "exify-team.vercel.app/jam/",
