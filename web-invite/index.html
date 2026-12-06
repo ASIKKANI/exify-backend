@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exify — Worldwide Sound Synchronizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="meta-row">
+      <div><div>EXIFY</div><div class="meta-sub">STUDIO</div></div>
+      <div class="meta-col-center">2026 — SYNC</div>
+      <div class="meta-col-right"><div>AUDIO</div><div class="meta-sub">GLOBAL LINK</div></div>
+    </header>
+
+    <section class="hero">
+      <h1 class="wordmark">EXIFY.</h1>
+      <div class="rule"></div>
+      <p class="subtitle">WORLDWIDE SOUND &amp; LOCAL PLAYER</p>
+    </section>
+
+    <section class="sheet">
+      <label class="label" for="roomInput">Enter Jam Room Code</label>
+      <input id="roomInput" class="field" placeholder="EXF-593" value="EXF-593" />
+      <label class="label" for="relayInput">Relay Server URL (Optional)</label>
+      <input id="relayInput" class="field" placeholder="https://exify-relay.onrender.com" />
+      <a id="openBtn" class="btn btn-primary" href="/jam/EXF-593">
+        <span>Open Jam Room</span><span>→</span>
+      </a>
+    </section>
+
+    <footer class="meta-row" style="margin-top: 24px;">
+      <div><div>ANDROID</div><div class="meta-sub">DEEP LINK</div></div>
+      <div class="meta-col-center mono">exify.sync.local</div>
+      <div class="meta-col-right"><div>ZERO-DROP</div><div class="meta-sub">ENGINE</div></div>
+    </footer>
+  </main>
+
+  <script src="/config.js"></script>
+  <script>
+    const roomEl = document.getElementById("roomInput");
+    const relayEl = document.getElementById("relayInput");
+    const btn = document.getElementById("openBtn");
+    if (window.EXIFY_CONFIG && window.EXIFY_CONFIG.defaultRelayUrl) {
+      relayEl.value = window.EXIFY_CONFIG.defaultRelayUrl;
+    }
+    function syncHref() {
+      const code = (roomEl.value || "EXF-593").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      const relay = (relayEl.value || "").trim();
+      btn.href = relay ? `/jam/${code}?r=${encodeURIComponent(relay)}` : `/jam/${code}`;
+    }
+    roomEl.addEventListener("input", syncHref);
+    relayEl.addEventListener("input", syncHref);
+    syncHref();
+  </script>
+</body>
+</html>

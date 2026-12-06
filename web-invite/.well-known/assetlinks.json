@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.exify.sync",
+      "sha256_cert_fingerprints": [
+        "3E:BB:81:81:03:5F:27:08:C1:72:EE:89:00:F1:CC:EE:3E:6A:45:89:C8:8A:39:10:B9:BE:F1:03:24:DF:3E:BA"
+      ]
+    }
+  }
+]

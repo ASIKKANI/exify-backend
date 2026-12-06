@@ -1,0 +1,11 @@
+local.properties
+.gradle/
+.kotlin/
+**/build/
+.idea/
+.git/
+app/
+web-invite/
+*.iml
+*.keystore
+relay_data/

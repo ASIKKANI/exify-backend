@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join Exify Jam Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="meta-row">
+      <div><div>EXIFY</div><div class="meta-sub">INVITE</div></div>
+      <div class="meta-col-center" id="headerRoom">ROOM</div>
+      <div class="meta-col-right"><div>ANDROID</div><div class="meta-sub">JAM LINK</div></div>
+    </header>
+
+    <section class="hero">
+      <h1 class="wordmark">JOIN.</h1>
+      <div class="rule"></div>
+      <p class="subtitle">SYNCHRONIZED LISTENING SESSION</p>
+    </section>
+
+    <section class="sheet">
+      <span class="label">Session Room Code</span>
+      <div class="room-badge" id="roomCodeText">EXF-000</div>
+
+      <span class="label">Relay Endpoint</span>
+      <div class="mono" id="relayText" style="margin-bottom: 18px;">Configured in app</div>
+
+      <a id="openAppBtn" class="btn btn-primary" href="#">
+        <span>Open In Exify App</span><span>→</span>
+      </a>
+      <button id="copyCodeBtn" class="btn btn-outline" type="button">
+        <span id="copyLabel">Copy Room Code</span><span>+</span>
+      </button>
+
+      <p class="note">
+        Tapping <strong>Open In Exify App</strong> launches Exify directly into this Jam room.
+        Make sure Exify is installed on your Android device.
+      </p>
+    </section>
+
+    <footer class="meta-row" style="margin-top: 24px;">
+      <div><div>64KB</div><div class="meta-sub">VERIFIED</div></div>
+      <div class="meta-col-center mono">exify://jam</div>
+      <div class="meta-col-right"><div>ZERO-DROP</div><div class="meta-sub">ENGINE</div></div>
+    </footer>
+  </main>
+
+  <script src="/config.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const segments = window.location.pathname.split("/").filter(Boolean);
+    const jamIdx = segments.indexOf("jam");
+    const rawCode = (jamIdx >= 0 && segments[jamIdx + 1]) ? segments[jamIdx + 1] : (params.get("room") || "EXF-593");
+    const roomCode = rawCode.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "") || "EXF-593";
+    const relayUrl = (params.get("r") || (window.EXIFY_CONFIG && window.EXIFY_CONFIG.defaultRelayUrl) || "").trim();
+
+    document.getElementById("headerRoom").textContent = roomCode;
+    document.getElementById("roomCodeText").textContent = roomCode;
+    document.getElementById("relayText").textContent = relayUrl || "Default Relay / LAN";
+
+    const queryPart = relayUrl ? `?r=${encodeURIComponent(relayUrl)}` : "";
+    const deepLink = `exify://jam/${roomCode}${queryPart}`;
+    const androidIntentUri =
+      `intent://jam/${roomCode}${queryPart}#Intent;scheme=exify;package=com.exify.sync;end`;
+
+    const openBtn = document.getElementById("openAppBtn");
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    openBtn.href = isAndroid ? androidIntentUri : deepLink;
+
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(roomCode);
+        document.getElementById("copyLabel").textContent = "Copied " + roomCode;
+      } catch (_) {
+        document.getElementById("copyLabel").textContent = roomCode;
+      }
+    });
+
+    // Attempt automatic launch on Android mobile browsers.
+    if (isAndroid) {
+      setTimeout(() => {
+        window.location.href = deepLink;
+      }, 160);
+    }
+  </script>
+</body>
+</html>

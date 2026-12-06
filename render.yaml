@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: exify-relay
+    runtime: docker
+    dockerfilePath: ./relay-server/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8080"
